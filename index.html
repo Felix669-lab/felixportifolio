@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Felix Letomia | JKUAT CS Portfolio | Complete Edition</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cosmic-bg"></div>
+<div class="animated-glow"></div>
+<div class="floating-particles" id="particlesContainer"></div>
+
+<div class="container-premium">
+    <!-- Header -->
+    <div class="flex-nav">
+        <div class="logo-glow">
+            <div class="logo-circle"><i class="fas fa-microchip"></i></div>
+            <div class="logo-text"><h2>JKUAT <span style="color:#ffa559;">CS</span> NEXUS</h2></div>
+        </div>
+        <div class="uni-pill"><i class="fas fa-university"></i> Felix Letomia · Year 1 Module II · Full Journey</div>
+    </div>
+
+    <!-- Bio Card with Journey Story -->
+    <div class="journey-card">
+        <div class="journey-flex">
+            <div class="journey-text">
+                <h1>Felix <span style="color:#dc4c3a;">Letomia</span></h1>
+                <div class="bio-story">
+                    <p><i class="fas fa-rocket" style="color:#dc4c3a;"></i> <strong>My JKUAT Journey:</strong> Joining Jomo Kenyatta University of Agriculture and Technology was a turning point. As a curious mind fascinated by how software shapes reality, I embarked on the Computer Science program in Year 1, Module II. The transition from theory to hands-on projects has been electrifying.</p>
+                    <p>Through modules like Programming Fundamentals and Web Development, I discovered the art of algorithmic thinking. Database Systems gave me power over data, while Operating Systems unveiled the magic behind processes. Each unit has sharpened my problem-solving arsenal and collaboration skills. Today, I build scalable solutions, contribute to open source, and dream of AI innovations that impact communities. This course has turned my passion into a profession — coding not just for marks, but for meaningful change.</p>
+                    <p><i class="fas fa-chart-line"></i> <strong>Benefit:</strong> Real-world projects, hackathons, and a community of tech enthusiasts have made me industry-ready. I've mastered version control, agile mindset, and system design — all while maintaining academic excellence.</p>
+                </div>
+                <div class="quote-badge"><i class="fas fa-quote-left"></i> "Code is poetry, and JKUAT gave me the pen." — Felix</div>
+            </div>
+            <div class="profile-upload-area">
+                <div class="avatar-ring">
+                    <img id="profileImagePreview" class="avatar-img" src="https://ui-avatars.com/api/?background=2e7d32&color=fff&bold=true&size=140&name=Felix+L" alt="Felix">
+                </div>
+                <input type="file" id="realUpload" accept="image/*" style="display:none">
+                <button class="upload-btn" id="uploadProfileTrigger"><i class="fas fa-camera"></i> Update Portrait</button>
+                <div style="font-size:0.7rem; margin-top: 10px;">📸 Felix Letomia · Visionary</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="section-head">
+        <div class="icon-badge"><i class="fas fa-filter"></i></div>
+        <h2>📅 Browse Modules by Year & Number</h2>
+    </div>
+    <div class="filter-bar">
+        <div class="year-selector">
+            <span class="filter-label"><i class="fas fa-calendar-alt"></i> Academic Year:</span>
+            <button class="year-btn active" data-year="1">🎓 Year 1</button>
+            <button class="year-btn" data-year="2">📘 Year 2</button>
+        </div>
+        <div class="module-selector">
+            <span class="filter-label"><i class="fas fa-hashtag"></i> Module Number:</span>
+            <button class="module-btn active" data-module="all">All (1-6)</button>
+            <button class="module-btn" data-module="1">Module 1</button>
+            <button class="module-btn" data-module="2">Module 2</button>
+            <button class="module-btn" data-module="3">Module 3</button>
+            <button class="module-btn" data-module="4">Module 4</button>
+            <button class="module-btn" data-module="5">Module 5</button>
+            <button class="module-btn" data-module="6">Module 6</button>
+        </div>
+    </div>
+
+    <!-- Modules Grid - Each module has 4 units -->
+    <div class="modules-grid-6" id="modulesParent"></div>
+    <div style="text-align: right; margin: 0.5rem 0 1rem;"><span style="background:#2e7d32cc; padding:3px 12px; border-radius:40px; color:white; font-size:0.7rem;"><i class="fas fa-save"></i> Marks auto-saved</span></div>
+
+    <!-- EVIDENCE SECTION: CATs, Exams, Practicals Images -->
+    <div class="section-head">
+        <div class="icon-badge"><i class="fas fa-file-alt"></i></div>
+        <h2>📋 Assessment Evidence (CATs, Exams, Practicals)</h2>
+    </div>
+    <div class="evidence-grid-full">
+        <div class="evidence-card-prem">
+            <div class="evidence-title"><i class="fas fa-pen-fancy" style="color:#dc4c3a;"></i> CATs Evidence</div>
+            <div class="image-upload-area">
+                <button class="image-upload-btn" id="uploadCatBtn"><i class="fas fa-upload"></i> Upload CAT Images</button>
+                <input type="file" id="catUploadInput" accept="image/*" multiple style="display:none">
+                <div id="catGallery" class="image-gallery"></div>
+            </div>
+        </div>
+        <div class="evidence-card-prem">
+            <div class="evidence-title"><i class="fas fa-book" style="color:#dc4c3a;"></i> Exams Evidence</div>
+            <div class="image-upload-area">
+                <button class="image-upload-btn" id="uploadExamBtn"><i class="fas fa-upload"></i> Upload Exam Images</button>
+                <input type="file" id="examUploadInput" accept="image/*" multiple style="display:none">
+                <div id="examGallery" class="image-gallery"></div>
+            </div>
+        </div>
+        <div class="evidence-card-prem">
+            <div class="evidence-title"><i class="fas fa-flask" style="color:#dc4c3a;"></i> Practicals Evidence</div>
+            <div class="image-upload-area">
+                <button class="image-upload-btn" id="uploadPracBtn"><i class="fas fa-upload"></i> Upload Practical Images</button>
+                <input type="file" id="pracUploadInput" accept="image/*" multiple style="display:none">
+                <div id="pracGallery" class="image-gallery"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Campus & Project Photos -->
+    <div class="section-head">
+        <div class="icon-badge"><i class="fas fa-camera"></i></div>
+        <h2>🎥 Campus Life & Project Gallery</h2>
+    </div>
+    <div class="evidence-grid-full">
+        <div class="evidence-card-prem">
+            <div class="evidence-title"><i class="fas fa-images"></i> Additional Photos</div>
+            <div class="image-upload-area">
+                <button class="image-upload-btn" id="uploadGeneralBtn"><i class="fas fa-upload"></i> Upload General Photos</button>
+                <input type="file" id="generalUploadInput" accept="image/*" multiple style="display:none">
+                <div id="generalGallery" class="image-gallery"></div>
+            </div>
+        </div>
+        <div class="evidence-card-prem">
+            <div class="evidence-title"><i class="fas fa-video"></i> Video Demos</div>
+            <div id="videoEvidence" class="video-grid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer 2026 -->
+<footer class="footer-2026-lux">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap:1rem;">
+        <div><i class="fas fa-crown"></i> Felix Letomia · Computer Science · JKUAT</div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+    <div class="copyright-2026">© 2026 Felix Letomia | Green, White & Red Theme | JKUAT Portfolio — Innovation Driven by Code</div>
+</footer>
+
+<!-- External JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
